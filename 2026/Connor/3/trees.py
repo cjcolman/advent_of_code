@@ -31,10 +31,10 @@ def get_all_squares_with_common_tl(i_tl: int, j_tl: int, data: list[str]) -> int
         
 
 def solve_part_2(data: list[str]) -> int:
-    all_squares = {}
+    all_squares = set()
     for i in range(len(data)):
         for j in range(len(data[0])):
-            # try:
+            try:
                 if data[i][j] == "#":
                     squares = get_all_squares_with_common_tl_angled(i, j, data)
                     all_squares.update(squares)
@@ -43,7 +43,7 @@ def solve_part_2(data: list[str]) -> int:
     return len(all_squares)
 
 def get_all_squares_with_common_tl_angled(i_1, j_1, data):
-    current_squares = {}
+    current_squares = set()
     for i_2 in range(len(data)):
         for j_2 in range(len(data[0])):
             if i_2 == i_1 and j_2 == j_1:
@@ -55,14 +55,13 @@ def get_all_squares_with_common_tl_angled(i_1, j_1, data):
                 j_3 = j_1 + k
                 i_4 = i_1 - l + k
                 j_4 = j_1 + k + l
-                # try:
-                if data[i_3][j_3] == "#" and data[i_4][j_4] == "#":
-                    square = {(i_1, j_1), (i_2, j_2), (i_3, j_3), (i_4, j_4)}
-                    current_squares.add(square)
+                if 0 <= i_3 < len(data) and 0 <= j_3 < len(data[0]) and 0 <= i_4 < len(data) and 0 <= j_4 < len(data[0]):
+                    pass
                 else:
                     continue
-                # except:
-                #     continue
+                if data[i_3][j_3] == "#" and data[i_4][j_4] == "#":
+                    square = [(i_1, j_1), (i_2, j_2), (i_3, j_3), (i_4, j_4)]
+                    current_squares.add(tuple(sorted(square)))
     return current_squares
 
 
