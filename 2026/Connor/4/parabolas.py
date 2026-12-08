@@ -3,9 +3,6 @@
 from aoc_utils import load_data
 from aoc_utils.testing import test_examples
 
-DATASET = "input"
-DATA = load_data(__file__, DATASET)
-
 # %%
 def get_min_substring_len(barcode: str) -> int:
     for substring_len in range(1, len(barcode)+1):
