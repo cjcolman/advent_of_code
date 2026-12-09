@@ -8,13 +8,20 @@ def display_append(display: int, A: int) -> int:
     if display == 0:
         return A
     else:
-        return int(str(display) + (str(A)))
+        out = str(display) + (str(A))
+        if len(out) > 4:
+            return display
+        else:
+            return int(out)
 
 def display_multiply(display: int, A: int) -> int:
     if display == 0:
         return 0
     else:
-        return display*A
+        if len(str(display*A)) > 4:
+            return display
+        else: 
+            return display*A
 
 def display_divide(display: int, A: int) -> int:
     return display // A
@@ -26,7 +33,11 @@ def display_replace(display: int, A: int, B: int) -> int:
     return int(display_str.replace(A_str, B_str))
 
 def display_oct(display: int) -> int:
-    return int(oct(display)[2:])
+    out = oct(display)[2:]
+    if len(out) > 4:
+        return display
+    else:
+        return int(out)
 
 def display_bksp(display: int) -> int:
     if len(str(display)) == 1:
@@ -34,8 +45,7 @@ def display_bksp(display: int) -> int:
     else:
         return int(str(display)[:-1])
 
-def execute_commands(commands: list[str]) -> int:
-    display = 0
+def execute_commands(commands: list[str], display: int = 0) -> int:
     for command in commands:
         if "*" in command:
             A = command[2]
@@ -71,9 +81,31 @@ def solve_part_1(data: list[str]) -> int:
         solutions.add(execute_commands(commands))
     return sum(solutions)
 
+def get_reachable_displays(start: int=0, data: list[str]=None):
+    visited = {start}
+    stack = [start]
+
+    while stack:
+        current = stack.pop()
+        for button in data:
+            next_num = execute_commands([button], display=current)
+            if next_num not in visited:
+                visited.add(next_num)
+                stack.append(next_num)
+
+    return visited
+
+def solve_part_2(data: list[str]):
+    visited = get_reachable_displays(start=0, data=data)
+    return sum(visited)
+
 def solve_puzzle(dataset: str) -> None:
     data = parse_input(load_data(__file__, dataset))
     print(f"Part 1: {solve_part_1(data)}")
+    print(f"Part 2: {solve_part_2(data)}")
+
+
+
 
 # %%
 if __name__ == "__main__":
@@ -81,7 +113,15 @@ if __name__ == "__main__":
         __file__,
         solve_part_1,
         {
-        "example1": 4268
+            "example1": 4268
+        },
+        parser=parse_input
+    )
+    test_examples(
+        __file__,
+        solve_part_2,
+        {
+            "example1": 35332647
         },
         parser=parse_input
     )
